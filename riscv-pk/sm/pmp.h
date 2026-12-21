@@ -51,7 +51,7 @@ enum pmp_priority {
                 ".align 2\n\t" \
                 "1: csrw mtvec, t0 \n\t" \
                 "sfence.vma\n\t"\
-                : : "r" (addr), "r" (pmpc) : "t0"); \
+                : : "r" (addr), "r" (pmpc) : "t0", "memory"); \
 }
 
 #define PMP_UNSET(n, g) \
@@ -64,7 +64,7 @@ enum pmp_priority {
                 "sfence.vma\n\t"\
                 ".align 2\n\t" \
                 "1: csrw mtvec, t0" \
-                : : "r" (0), "r" (pmpc) : "t0"); \
+                : : "r" (0), "r" (pmpc) : "t0", "memory"); \
 }
 
 #define PMP_ERROR(error, msg) {\
