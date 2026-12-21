@@ -11,7 +11,7 @@ struct performance_stats {
 
 inline static unsigned long rdcycle(void){
 	unsigned long cycle;
-	asm volatile ("rdcycle %0" : "=r" (cycle));
+	asm volatile ("rdtime %0" : "=r" (cycle));
 	return cycle;
 }	
 
